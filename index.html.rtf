@@ -1,0 +1,236 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>SPARKZ.TV | Live Music & DJ Streaming</title>\
+    <style>\
+        :root \{\
+            --bg-dark: #0f0f13;\
+            --bg-panel: #18181f;\
+            --primary: #00e5ff; /* Neon Blue */\
+            --primary-hover: #00b3cc;\
+            --text-main: #ffffff;\
+            --text-muted: #a0a0b5;\
+            --danger: #ff3366;\
+            --success: #00e676;\
+        \}\
+\
+        * \{ margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; \}\
+        body \{ background-color: var(--bg-dark); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; \}\
+        \
+        /* Navbar */\
+        nav \{ background-color: var(--bg-panel); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a35; \}\
+        .logo \{ font-size: 24px; font-weight: 900; color: var(--primary); letter-spacing: 2px; cursor: pointer;\}\
+        .nav-links button \{ background: transparent; border: none; color: var(--text-main); margin-right: 20px; font-size: 16px; cursor: pointer; \}\
+        .nav-links button:hover \{ color: var(--primary); \}\
+        .btn-signup \{ background-color: var(--primary); color: #000; padding: 8px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; \}\
+        .btn-signup:hover \{ background-color: var(--primary-hover); \}\
+\
+        /* Main Layout */\
+        .layout \{ display: flex; flex: 1; overflow: hidden; \}\
+\
+        /* Sidebar */\
+        aside \{ width: 250px; background-color: var(--bg-panel); padding: 20px; overflow-y: auto; border-right: 1px solid #2a2a35; \}\
+        aside h3 \{ font-size: 14px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 15px; \}\
+        .followed-dj \{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; cursor: pointer; \}\
+        .dj-info \{ display: flex; align-items: center; gap: 10px; \}\
+        .avatar \{ width: 35px; height: 35px; background-color: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;\}\
+        .live-dot \{ width: 10px; height: 10px; background-color: var(--danger); border-radius: 50%; box-shadow: 0 0 8px var(--danger); \}\
+\
+        /* Main Content Area */\
+        main \{ flex: 1; padding: 30px; overflow-y: auto; \}\
+        .section \{ display: none; \}\
+        .section.active \{ display: block; \}\
+        \
+        h1 \{ margin-bottom: 20px; font-size: 28px; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; \}\
+\
+        /* Forms & Inputs */\
+        .form-group \{ margin-bottom: 20px; max-width: 500px; \}\
+        label \{ display: block; margin-bottom: 8px; color: var(--text-muted); \}\
+        input, select, textarea \{ width: 100%; padding: 10px; background-color: #000; border: 1px solid #333; color: white; border-radius: 4px; \}\
+        input:focus, select:focus, textarea:focus \{ outline: none; border-color: var(--primary); \}\
+        .btn-save \{ background-color: var(--primary); color: #000; padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px;\}\
+\
+        /* Dashboard specific */\
+        .secret-key \{ filter: blur(4px); cursor: pointer; transition: 0.2s; \}\
+        .secret-key:hover \{ filter: blur(0); \}\
+        .dash-panel \{ background-color: var(--bg-panel); padding: 20px; border-radius: 8px; margin-bottom: 20px; max-width: 600px; border: 1px solid #2a2a35; \}\
+\
+        /* Live Stream Player View */\
+        .video-player \{ width: 100%; aspect-ratio: 16/9; background-color: #000; border: 1px solid #333; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 15px; \}\
+        .live-badge \{ position: absolute; top: 20px; left: 20px; background-color: var(--danger); color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 14px; \}\
+        .stream-info-bar \{ display: flex; justify-content: space-between; align-items: flex-start; background-color: var(--bg-panel); padding: 20px; border-radius: 8px; \}\
+        .stream-title h2 \{ margin-bottom: 5px; \}\
+        .stream-meta \{ color: var(--text-muted); font-size: 14px; margin-bottom: 10px; \}\
+        .stream-actions \{ display: flex; gap: 10px; align-items: center; \}\
+        .view-count \{ color: var(--danger); font-weight: bold; margin-right: 15px; display: flex; align-items: center; gap: 5px;\}\
+        .btn-follow \{ background-color: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 8px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; \}\
+        .btn-subscribe \{ background-color: #ff3366; color: white; border: none; padding: 8px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; \}\
+\
+    </style>\
+</head>\
+<body>\
+\
+    <nav>\
+        <div class="logo" onclick="showSection('home')">\uc0\u9889  SPARKZ.TV</div>\
+        <div class="nav-links">\
+            <button onclick="showSection('live')">Watch Live</button>\
+            <button onclick="showSection('dashboard')">Creator Dashboard</button>\
+            <button onclick="showSection('profile')">My Profile</button>\
+            <button class="btn-signup" id="signupBtn" onclick="alert('Sign up modal would open here!')">Sign Up / Log In</button>\
+        </div>\
+    </nav>\
+\
+    <div class="layout">\
+        <aside>\
+            <h3>Following</h3>\
+            <div class="followed-dj" onclick="showSection('live')">\
+                <div class="dj-info">\
+                    <div class="avatar" style="background: #ff5e00;">A</div>\
+                    <span>Andy C</span>\
+                </div>\
+                <div class="live-dot" title="Live Now"></div>\
+            </div>\
+            <div class="followed-dj" onclick="showSection('live')">\
+                <div class="dj-info">\
+                    <div class="avatar" style="background: #9d00ff;">S</div>\
+                    <span>Skrillex</span>\
+                </div>\
+                <div class="live-dot" title="Live Now"></div>\
+            </div>\
+            <div class="followed-dj">\
+                <div class="dj-info">\
+                    <div class="avatar" style="background: #444;">C</div>\
+                    <span style="color: var(--text-muted)">Carl Cox</span>\
+                </div>\
+                <span style="font-size: 12px; color: var(--text-muted)">Offline</span>\
+            </div>\
+        </aside>\
+\
+        <main>\
+            \
+            <div id="home" class="section active">\
+                <h1>Welcome to SPARKZ.TV</h1>\
+                <p style="color: var(--text-muted); margin-bottom: 20px;">The premier live streaming destination for electronic music and DJs.</p>\
+                <div style="background-color: var(--bg-panel); padding: 40px; text-align: center; border-radius: 8px; border: 1px dashed var(--primary);">\
+                    <h2 style="margin-bottom: 10px;">Ready to drop the beat?</h2>\
+                    <p style="margin-bottom: 20px;">Sign up, grab your stream key, and go live to the world.</p>\
+                    <button class="btn-signup" onclick="showSection('profile')">Complete Your Profile</button>\
+                </div>\
+            </div>\
+\
+            <div id="profile" class="section">\
+                <h1>Edit Profile</h1>\
+                \
+                <div class="form-group">\
+                    <label>Profile Picture</label>\
+                    <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 10px;">\
+                        <div class="avatar" style="width: 80px; height: 80px; font-size: 30px;">DJ</div>\
+                        <input type="file" accept="image/*" style="width: auto; background: transparent; border: none;">\
+                    </div>\
+                </div>\
+\
+                <div class="form-group">\
+                    <label>DJ Name</label>\
+                    <input type="text" placeholder="e.g. DJ Sparkz">\
+                </div>\
+\
+                <div class="form-group">\
+                    <label>Bio</label>\
+                    <textarea rows="4" placeholder="Tell the viewers about your sound..."></textarea>\
+                </div>\
+\
+                <div class="form-group">\
+                    <label>Stream Schedule</label>\
+                    <textarea rows="3" placeholder="e.g. Every Friday & Saturday @ 10PM GMT"></textarea>\
+                </div>\
+\
+                <button class="btn-save" onclick="alert('Profile Saved!')">Save Profile</button>\
+            </div>\
+\
+            <div id="dashboard" class="section">\
+                <h1>Creator Dashboard</h1>\
+                \
+                <div class="dash-panel">\
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Stream Settings</h3>\
+                    <div class="form-group">\
+                        <label>Stream Title</label>\
+                        <input type="text" value="Friday Night Jungle Rinseout!">\
+                    </div>\
+                    <div class="form-group">\
+                        <label>Genre</label>\
+                        <select>\
+                            <option>Drum and Bass</option>\
+                            <option>Jungle</option>\
+                            <option>Dubstep</option>\
+                            <option>House</option>\
+                            <option>Techno</option>\
+                            <option>Reggae</option>\
+                            <option>Pop</option>\
+                            <option>Other</option>\
+                        </select>\
+                    </div>\
+                    <button class="btn-save" onclick="alert('Stream Info Updated!')">Update Info</button>\
+                </div>\
+\
+                <div class="dash-panel">\
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Encoder Setup (OBS / Rekordbox)</h3>\
+                    <div class="form-group">\
+                        <label>Server URL</label>\
+                        <input type="text" value="rtmp://ingest.sparkz.tv/live" readonly>\
+                    </div>\
+                    <div class="form-group">\
+                        <label>Stream Key (Hover to reveal)</label>\
+                        <input type="text" class="secret-key" value="live_123456789_abcdefghijklmnopqrstuvwxyz" readonly>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <div id="live" class="section">\
+                <div class="video-player">\
+                    <div class="live-badge">LIVE</div>\
+                    <span style="color: #444; font-size: 24px;">[ Video Player Stream Renders Here ]</span>\
+                </div>\
+                \
+                <div class="stream-info-bar">\
+                    <div class="stream-title">\
+                        <h2>Friday Night Jungle Rinseout!</h2>\
+                        <div class="stream-meta">Streaming <strong>Jungle</strong> \'95 English</div>\
+                        <div style="display: flex; align-items: center; gap: 10px;">\
+                            <div class="avatar" style="background: #ff5e00;">A</div>\
+                            <strong>Andy C</strong>\
+                        </div>\
+                    </div>\
+                    \
+                    <div class="stream-actions">\
+                        <div class="view-count">\
+                            <span style="font-size: 10px;">\uc0\u55357 \u56628 </span> 14,203\
+                        </div>\
+                        <button class="btn-follow" onclick="this.innerHTML='Following \uc0\u10003 '; this.style.color='white'; this.style.backgroundColor='var(--primary)'">Follow</button>\
+                        <button class="btn-subscribe">\uc0\u11088  Subscribe</button>\
+                    </div>\
+                </div>\
+            </div>\
+\
+        </main>\
+    </div>\
+\
+    <script>\
+        // Simple script to handle navigation between the mocked pages\
+        function showSection(sectionId) \{\
+            // Hide all sections\
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));\
+            // Show requested section\
+            document.getElementById(sectionId).classList.add('active');\
+        \}\
+    </script>\
+</body>\
+</html>}
